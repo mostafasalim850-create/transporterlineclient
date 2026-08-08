@@ -1,0 +1,946 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل شرح تطبيق عميل خط الناقل للتوصيل السريع</title>
+    <style>
+        :root {
+            --bg-primary: #f4f6f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #f9fafb;
+            --text-primary: #1f2937;
+            --text-secondary: #4b5563;
+            --accent-yellow: #FFC335;
+            --accent-red: #B12F26;
+            --border-color: #e5e7eb;
+            --shadow-color: rgba(0, 0, 0, 0.08);
+            --badge-bg: #eef2f6;
+        }
+
+        body.dark-mode {
+            --bg-primary: #121212;
+            --bg-secondary: #1e1e1e;
+            --bg-card: #252525;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --border-color: #333333;
+            --shadow-color: rgba(0, 0, 0, 0.5);
+            --badge-bg: #2d2d2d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding-bottom: 80px;
+        }
+
+        /* Top Header & Search Navigation */
+        .top-navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--bg-secondary);
+            border-bottom: 3px solid var(--accent-red);
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px var(--shadow-color);
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .brand-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            background-color: var(--accent-red);
+            color: #fff;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .brand-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--accent-red);
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            position: relative;
+            min-width: 260px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 8px 16px 8px 36px;
+            border-radius: 20px;
+            border: 2px solid var(--border-color);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            outline: none;
+            font-size: 14px;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent-yellow);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        .btn-toggle-dark {
+            background: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 8px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .btn-toggle-dark:hover {
+            border-color: var(--accent-yellow);
+            background-color: var(--accent-yellow);
+            color: #000;
+        }
+
+        /* Container & Layout */
+        .main-wrapper {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 16px;
+        }
+
+        /* Cover Page */
+        .cover-card {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-card) 100%);
+            border-top: 8px solid var(--accent-red);
+            border-bottom: 8px solid var(--accent-yellow);
+            border-radius: 16px;
+            padding: 50px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover-card::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            background-color: rgba(255, 195, 53, 0.15);
+            border-radius: 50%;
+        }
+
+        .cover-title {
+            font-size: 32px;
+            color: var(--accent-red);
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .cover-subtitle {
+            font-size: 20px;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .cover-badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background-color: var(--badge-bg);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .badge.highlight {
+            background-color: var(--accent-yellow);
+            color: #000;
+            border-color: var(--accent-yellow);
+        }
+
+        /* Guide Section Cards */
+        .guide-section {
+            background-color: var(--bg-secondary);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px var(--shadow-color);
+            border-right: 6px solid var(--accent-red);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            scroll-margin-top: 90px;
+        }
+
+        .guide-section.hidden-by-search {
+            display: none !important;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            color: var(--accent-red);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+        }
+
+        .section-number {
+            background-color: var(--accent-yellow);
+            color: #000;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .section-content-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media (max-width: 850px) {
+            .section-content-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .image-container {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-card);
+            cursor: pointer;
+            box-shadow: 0 4px 10px var(--shadow-color);
+            text-align: center;
+        }
+
+        .image-container img {
+            width: 100%;
+            max-height: 520px;
+            object-fit: contain;
+            display: block;
+            transition: transform 0.3s;
+        }
+
+        .image-container:hover img {
+            transform: scale(1.02);
+        }
+
+        .image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            padding: 8px;
+            font-size: 12px;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .image-container:hover .image-overlay {
+            opacity: 1;
+        }
+
+        .actions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .action-item {
+            background-color: var(--bg-card);
+            padding: 12px 16px;
+            border-radius: 8px;
+            border-right: 4px solid var(--accent-yellow);
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            font-size: 14.5px;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            border-left: 1px solid var(--border-color);
+        }
+
+        .action-num {
+            background-color: var(--accent-red);
+            color: #fff;
+            min-width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 2px;
+        }
+
+        .action-text {
+            color: var(--text-primary);
+            flex: 1;
+        }
+
+        .highlight-text {
+            background-color: rgba(255, 195, 53, 0.4);
+            padding: 0 4px;
+            border-radius: 3px;
+        }
+
+        /* Fixed Footer Navigation & Page Counter */
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--bg-secondary);
+            border-top: 2px solid var(--border-color);
+            padding: 10px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 -4px 15px var(--shadow-color);
+            z-index: 999;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .footer-info {
+            font-size: 13px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .pagination-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-nav {
+            background-color: var(--accent-red);
+            color: #fff;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-nav:disabled {
+            background-color: var(--border-color);
+            color: var(--text-secondary);
+            cursor: not-allowed;
+        }
+
+        .btn-nav:not(:disabled):hover {
+            background-color: #8c231c;
+        }
+
+        .page-counter {
+            font-weight: bold;
+            font-size: 14px;
+            background-color: var(--badge-bg);
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Fullscreen Lightbox Modal */
+        .lightbox-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .lightbox-modal.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            color: #fff;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .lightbox-close:hover {
+            color: var(--accent-yellow);
+        }
+
+        .lightbox-caption {
+            position: absolute;
+            bottom: 20px;
+            color: #fff;
+            font-size: 16px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 8px 20px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        /* Responsive Tweaks */
+        @media (max-width: 600px) {
+            .top-navbar {
+                padding: 10px 14px;
+            }
+            .brand-title {
+                font-size: 15px;
+            }
+            .cover-title {
+                font-size: 22px;
+            }
+            .cover-subtitle {
+                font-size: 15px;
+            }
+            .section-title {
+                font-size: 17px;
+            }
+            .bottom-bar {
+                padding: 8px 12px;
+                flex-direction: column;
+                align-items: center;
+            }
+            .footer-info {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation Bar -->
+    <header class="top-navbar">
+        <div class="brand-container">
+            <div class="brand-logo">TL</div>
+            <div class="brand-title">شركة خط الناقل للتوصيل السريع</div>
+        </div>
+
+        <div class="nav-controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="بحث في كامل الدليل (مثال: إنشاء شحنة، مسوداتي)..." oninput="performSearch()">
+                <span class="search-icon">🔍</span>
+            </div>
+            <button class="btn-toggle-dark" onclick="toggleDarkMode()">
+                <span id="themeIcon">🌙</span> <span id="themeText">وضع ليلي</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="main-wrapper">
+
+        <!-- Cover Page -->
+        <section class="cover-card" id="coverSection">
+            <h1 class="cover-title">دليل استخدام تطبيق عميل خط الناقل</h1>
+            <p class="cover-subtitle">دليل إرشادي شامـل ومفصل لكافة الشاشات، الخصائص، والعمليات في التطبيق</p>
+            
+            <div class="cover-badges">
+                <span class="badge highlight">إصدار الدليل: v1.0</span>
+                <span class="badge">تاريخ التحديث: 08 أغسطس 2026</span>
+                <span class="badge">إعداد: قسم المساعدة والدعم الفني</span>
+            </div>
+        </section>
+
+        <!-- Dynamic Sections Container -->
+        <div id="guideSectionsContainer">
+            <!-- Sections rendered dynamically -->
+        </div>
+
+    </div>
+
+    <!-- Fixed Footer with Pagination & Meta -->
+    <footer class="bottom-bar">
+        <div class="footer-info">
+            <strong>شركة خط الناقل للتوصيل السريع</strong>
+            <span>| جميع الحقوق محفوظة © 2026</span>
+            <span>| الإصدار 1.0</span>
+        </div>
+
+        <div class="pagination-controls">
+            <button class="btn-nav" id="prevBtn" onclick="navigateSection(-1)">← السابق</button>
+            <div class="page-counter" id="pageCounter">الشاشة 1 من 18</div>
+            <button class="btn-nav" id="nextBtn" onclick="navigateSection(1)">التالي →</button>
+        </div>
+    </footer>
+
+    <!-- Fullscreen Lightbox Modal -->
+    <div class="lightbox-modal" id="lightboxModal" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightboxImage">
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+
+    <script>
+        // Data Structure holding images and text explanations
+        const screensData = [
+            {
+                id: 1,
+                title: "شاشة تسجيل الدخول",
+                image: "صورة رقم 1.png",
+                actions: [
+                    "معرف الدخول: معرف فريد لحسابك يتم تزويدك به من قبل الشركة (يتكون عادة من أحرف وأرقام أو أرقام فقط).",
+                    "الباسورد (الرمز السري): الجزء الثاني المطلوبة للدخول ويتم تزويدك به أيضاً من قبل الشركة.",
+                    "نسيت كلمة السر؟: عند الضغط يظهر لك أرقام الدعم الفني لتغيير كلمة السر بعد التحقق من ملكيتك للحساب أو فتح حساب جديد للعملاء الجدد.",
+                    "تسجيل الدخول: بعد إدخال المعرف والرمز السر اضغط هنا للدخول إلى واجهة التطبيق الرئيسية."
+                ]
+            },
+            {
+                id: 2,
+                title: "الواجهة الرئيسية للتطبيق",
+                image: "صورة رقم 2.png",
+                actions: [
+                    "جرس الإشعارات: مكان استلام الإشعارات مثل الواصل، الراجع، والتحديثات المالية.",
+                    "القائمة الجانبية: القائمة المنسدلة للوصول للخدمات السريعة.",
+                    "ماسح الباركود / QR Code: كاميرا مخصصة للبحث السريع عن الوصل أو الباركود لمعرفة حالة الشحنة ومكانها.",
+                    "شريط البحث: للبحث السريع بواسطة رقم الوصل أو كود الشحنة.",
+                    "البحث المتقدم: فلترة الشحنات حسب (رقم الوصل، الكود، المتجر، المحافظة، هاتف المستلم، حالة الشحنة، النطاق الزمني).",
+                    "اسم الحساب: الاسم التجاري (البيج) الخاص بصاحب المشروع.",
+                    "الرقم التعريفي: رقم مميز للعميل يفضل استخدامه عند التواصل مع الدعم الفني.",
+                    "الرصيد عند الشركة: صافي المبلغ المستحق للعميل والجاهز للاستلام.",
+                    "عرض تفاصيل الحساب: الانتقال للتفاصيل المالية والكشوفات.",
+                    "طلب مندوب استلام: تقديم طلب لاستلام الشحنات مع إمكانية إضافة ملاحظات للمندوب.",
+                    "إنشاء شحنة: اختصار مباشر للانتقال إلى واجهة إضافة شحنة جديدة.",
+                    "طباعة وصل: اختصار للذهاب إلى شاشة طباعة الوصولات مباشرة.",
+                    "مسوداتي: قائمة لحفظ الشحنات كمسودة وتفعيلها أو إرسالها لاحقاً.",
+                    "استلام الدفعات: اختصار لمسح QR الدفعة الكترونياً لاستلام المبالغ.",
+                    "شحنات للمعالجة: الشحنات التي تحتاج إلى إجراء أو تصحيح من قبل العميل.",
+                    "شحنات تمت معالجتها: أرشيف الشحنات التي قام العميل بمعالجتها سابقاً.",
+                    "انتظار موافقة تسليم: انتظار موافقة التسليم عند تعديل السعر من قبل المندوب (ميزة مستقبلية).",
+                    "شحنات محذوفة: الشحنات التي تم إلغاؤها أو حذفها من قبل العميل أو الشركة.",
+                    "راجع عند المندوب: الشحنات الراجعة الموجودة حالياً مع المندوب ولم تُرجع للمخزن بعد.",
+                    "التقارير: عرض مختصر لمراحل الشحنات (تم التسليم، الرواجع، في الطريق، إلخ).",
+                    "توسيع التقرير: فتح نافذة التقارير المفصلة."
+                ]
+            },
+            {
+                id: 3,
+                title: "القائمة الجانبية الرئيسية",
+                image: "صورة رقم 3 .png",
+                actions: [
+                    "الكشوفات: أرشيف شامل لكشوفات الاستلام، الحسابات، والرواجع.",
+                    "تقويم الشحنات: متابعة إحصائية لعدد الشحنات اليومية، المنشأة، الواصلة، والراجعة.",
+                    "رادار الشحنات: تتبع حي ومباشر لتحركات الشحنات بين الفروع والمراحل المختلفة.",
+                    "الملاحظات الثابتة: ميزة تثبيت ملاحظة تلقائية تظهر على جميع الوصولات والستيكرات.",
+                    "اللغة: اختيار لغة التطبيق (العربية، الإنجليزية، الكردية).",
+                    "فيديوهات إرشادية: رابط القناة التعليمية لشرح خصائص تطبيق خط الناقل.",
+                    "الإعدادات: عرض معرف الدخول، تعديل البيانات الشخصية، وإدارة الحساب.",
+                    "تسجيل الخروج: الخروج الآمن من الحساب الحالي."
+                ]
+            },
+            {
+                id: 4,
+                title: "واجهة التقارير السريعة والسلايدر",
+                image: "صورة رقم 4 .png",
+                actions: [
+                    "عرض الطلبات التي تم تسليمها بنجاح.",
+                    "تقرير مفصل بالشحنات الراجعة وحالاتها.",
+                    "سلايدر العروض والإعلانات الخاصة بشركة خط الناقل."
+                ]
+            },
+            {
+                id: 5,
+                title: "العميل والحسابات - الحسابات المالية",
+                image: "صورة رقم 5.png",
+                actions: [
+                    "تبويب الحسابات: عرض الحسابات الجارية والمبالغ.",
+                    "المبلغ المستحق المطلوب من الشركة.",
+                    "الديون والالتزامات السابقة على العميل (إن وجدت).",
+                    "الصافي المطلوب استلامه من الشركة بعد خصم الديون.",
+                    "زر طلب الحساب: تقديم طلب تسوية مالية (قد يتعطل إذا كانت هناك دفعات معلقة لم تُستلم)."
+                ]
+            },
+            {
+                id: 6,
+                title: "العميل والحسابات - تبويب الكشوفات",
+                image: "صورة رقم 6.png",
+                actions: [
+                    "كشوفات الاستلام: عرض وتنزيل كشوفات الشحنات المستلمة.",
+                    "كشوفات الحسابات: الكشوفات المالية والدفعات والمصفيات.",
+                    "كشوفات الرواجع: أرشيف الشحنات الراجعة والمستلمة.",
+                    "طباعة الكشف: زر طباعة وتصدير الكشف المحدد."
+                ]
+            },
+            {
+                id: 7,
+                title: "شاشة إدارة الشحنات وإنشائها",
+                image: "صورة رقم 7.png",
+                actions: [
+                    "طرق إنشاء الشحنات: اختيار طريقة الإدخال المناسبة.",
+                    "مسح الستيكر: استخدام الكاميرا لمسح باركود الستيكرات المطبوعة مسبقاً من الشركة.",
+                    "طباعة وصل: إدخال البيانات وطباعة الوصل مباشر عبر طابعة العميل."
+                ]
+            },
+            {
+                id: 8,
+                title: "مسح الستيكر عبر الكاميرا",
+                image: "صورة رقم 8.png",
+                actions: [
+                    "زر إضاءة الفلاش للأماكن المظلمة.",
+                    "زر تبديل الكاميرا (أمامية / خلفية).",
+                    "إطار توجيه الباركود: وضع باركود الوصل داخل المربع المخصص.",
+                    "زر مسح الكود: التقاط الباركود والانتقال لتعبئة تفاصيل المستلم."
+                ]
+            },
+            {
+                id: 9,
+                title: "تعبئة تفاصيل الشحنة والمستلم - الجزء الأول",
+                image: "صورة رقم 9.png",
+                actions: [
+                    "اسم المستلم: إدخال اسم الزبون المستلم الكامل.",
+                    "رقم الهاتف الأول: رقم التواصل الأساسي.",
+                    "رقم الهاتف الثاني: رقم إضافي احتياطي.",
+                    "المحافظة: اختيار المحافظة المستهدفة.",
+                    "المنطقة: تظهر القائمة المخصصة بناءً على المحافظة المختارة.",
+                    "تفاصيل العنوان: كتابة أقرب نقطة دالة أو اسم الشارع والحي.",
+                    "المتجر: اختيار البيج / المتجر التابع للشحنة.",
+                    "كود الشحنة: كود خاص بالعميل لتسهيل التتبع الداخلي (اختياري).",
+                    "عدد القطع: تحديد عدد الطرود أو المواد داخل الشحنة.",
+                    "مبلغ الوصل: المبلغ الكلي مع التوصيل بالدينار (مثال: 25000).",
+                    "ملاحظات الشحنة: تعليمات خاصة بالطلب."
+                ]
+            },
+            {
+                id: 10,
+                title: "تخصيص الشحنة وإنشائها - الجزء الثاني",
+                image: "صورة رقم 10.png",
+                actions: [
+                    "تفعيل خيار (قابل للكسر).",
+                    "تفعيل خيار (قابل للتلف).",
+                    "تفعيل خيار (استبدال أو استرجاع بضاعة).",
+                    "زر إنشاء الشحنة: إتمام حفظ الشحنة بالنظام."
+                ]
+            },
+            {
+                id: 11,
+                title: "الشحنات الجاهزة للطباعة",
+                image: "صورة رقم 11.png",
+                actions: [
+                    "طباعة حسب المتجر: تصفية وطباعة شحنات متجر محدد.",
+                    "طباعة المحدد: طباعة الوصولات المختارة بأحجام متنوعة (A5، حراري 8x12, 10x10, 10x15 سم).",
+                    "نقل المحدد إلى جاهز للتسليم: تجهيز الطلبات لإشعار مندوب الاستلام.",
+                    "إلغاء التحديد: إلغاء تحديد الشحنات الحالية.",
+                    "حالة الطباعة: تتغير من (غير مطبوع) إلى (مطبوع) باللون الأزرق بعد الطباعة."
+                ]
+            },
+            {
+                id: 12,
+                title: "الشحنات الجاهزة للتسليم",
+                image: "صورة رقم 12.png",
+                actions: [
+                    "إعادة إلى جاهز للطباعة: إرجاع الشحنة للتعديل في حال وجود خطأ.",
+                    "طباعة كشف: طباعة كشف تسليم للمندوب بالطلبات الجاهزة.",
+                    "إلغاء التحديد الحالي.",
+                    "مؤشر حالة الطباعة والتسليم."
+                ]
+            },
+            {
+                id: 13,
+                title: "إضافة موظف جديد للحساب",
+                image: "صورة رقم 13.png",
+                actions: [
+                    "اسم الموظف: كتابة الاسم الثلاثي للموظف.",
+                    "معرف الدخول: إنشاء اسم مستخدم فريد للموظف.",
+                    "كلمة المرور: الرمز السري الخاص بالموظف.",
+                    "رقم الهاتف: رقم التواصل مع الموظف.",
+                    "المتاجر المخولة: تحديد المتاجر التي يمكن للموظف إدارتها.",
+                    "صلاحية مشاهدة الحسابات: تفعيل/تعطيل الاطلاع على المالية.",
+                    "صلاحية مشاهدة التقارير: تفعيل/تعطيل الاطلاع على التقارير.",
+                    "زر إضافة: تأكيد إنشاء حساب الموظف.",
+                    "إلغاء: إلغاء العملية."
+                ]
+            },
+            {
+                id: 14,
+                title: "إدارة الموظفين المسجلين",
+                image: "صورة رقم 14.png",
+                actions: [
+                    "حقل البحث باسم الموظف أو رقم هاتفه.",
+                    "زر تنفيذ البحث.",
+                    "بطاقة الموظف: عرض بيانات الموظف وصلاحياته الحالية.",
+                    "زر إضافة موظف جديد."
+                ]
+            },
+            {
+                id: 15,
+                title: "قائمة التقارير التحليلية",
+                image: "صورة رقم 15.png",
+                actions: [
+                    "عنوان القائمة والتحليلات.",
+                    "تقرير الشحنات الواصلة والراجعة حسب المحافظة.",
+                    "تقرير أسباب الراجع الأكثر تكراراً.",
+                    "تقرير الشحنات المنشأة بواسطة الموظفين.",
+                    "تقويم وتأريخ الشحنات."
+                ]
+            },
+            {
+                id: 16,
+                title: "تقرير الشحنات الواصلة والراجعة حسب المحافظة",
+                image: "صورة رقم 16.png",
+                actions: [
+                    "تاريخ نهاية نطاق البحث.",
+                    "تاريخ بداية نطاق البحث.",
+                    "تحديد المتجر / البيج المراد تحليله.",
+                    "فلترة حسب المحافظة أو عرض الجميع.",
+                    "إجمالي عدد الشحنات للفترة.",
+                    "إجمالي الشحنات الواصلة بنجاح.",
+                    "إجمالي الشحنات الراجعة.",
+                    "تفاصيل المخطط البياني حسب كل محافظة."
+                ]
+            },
+            {
+                id: 17,
+                title: "تقرير أسباب الراجع الأكثر تكراراً",
+                image: "صورة رقم 17.png",
+                actions: [
+                    "تاريخ نهاية البحث.",
+                    "تاريخ بداية البحث.",
+                    "اختيار المتجر لتحليل أسباب إرجاع شحناته والعمل على معالجتها."
+                ]
+            },
+            {
+                id: 18,
+                title: "تقرير إنجازات الموظفين وتقويم الشحنات",
+                image: "صورة رقم 18.png",
+                actions: [
+                    "تاريخ بداية التقرير.",
+                    "تاريخ نهاية التقرير.",
+                    "تحديد المتجر.",
+                    "تحديد موظف معين لمتابعة أدائه.",
+                    "إحصائية إجمالي الشحنات المنشأة من قبل الموظفين.",
+                    "عدد الشحنات الواصلة التي أنشأها الموظفون.",
+                    "عدد الشحنات الراجعة كلياً للموظفين."
+                ]
+            }
+        ];
+
+        let currentSectionIndex = 0;
+
+        // Render sections dynamically
+        function renderGuideSections() {
+            const container = document.getElementById('guideSectionsContainer');
+            container.innerHTML = '';
+
+            screensData.forEach((screen, index) => {
+                const section = document.createElement('section');
+                section.className = 'guide-section';
+                section.id = `section-${index + 1}`;
+
+                let actionsHTML = screen.actions.map((act, i) => `
+                    <div class="action-item">
+                        <div class="action-num">${i + 1}</div>
+                        <div class="action-text">${act}</div>
+                    </div>
+                `).join('');
+
+                section.innerHTML = `
+                    <div class="section-header">
+                        <div class="section-title">
+                            <div class="section-number">${screen.id}</div>
+                            <span>${screen.title}</span>
+                        </div>
+                    </div>
+                    <div class="section-content-wrapper">
+                        <div class="image-container" onclick="openLightbox('${screen.image}', '${screen.title}')">
+                            <img src="${screen.image}" alt="${screen.title}" loading="lazy">
+                            <div class="image-overlay">🔍 اضغط للتكبير والشاشة الكاملة</div>
+                        </div>
+                        <div class="actions-list">
+                            ${actionsHTML}
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(section);
+            });
+
+            updatePagination();
+        }
+
+        // Search Functionality
+        function performSearch() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            const sections = document.querySelectorAll('.guide-section');
+            let visibleCount = 0;
+
+            sections.forEach((sec, idx) => {
+                const textContent = sec.textContent.toLowerCase();
+                if (textContent.includes(query)) {
+                    sec.classList.remove('hidden-by-search');
+                    visibleCount++;
+                } else {
+                    sec.classList.add('hidden-by-search');
+                }
+            });
+
+            // Update Pagination Counter based on Search
+            const counterEl = document.getElementById('pageCounter');
+            if (query !== '') {
+                counterEl.textContent = `نتائج البحث: ${visibleCount} شاشة`;
+            } else {
+                updatePagination();
+            }
+        }
+
+        // Lightbox Handler
+        function openLightbox(imgSrc, caption) {
+            const modal = document.getElementById('lightboxModal');
+            const img = document.getElementById('lightboxImage');
+            const cap = document.getElementById('lightboxCaption');
+
+            img.src = imgSrc;
+            cap.textContent = caption;
+            modal.classList.add('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightboxModal').classList.remove('active');
+        }
+
+        // Navigation & Keyboard handling
+        function navigateSection(direction) {
+            const visibleSections = Array.from(document.querySelectorAll('.guide-section:not(.hidden-by-search)'));
+            if (visibleSections.length === 0) return;
+
+            currentSectionIndex += direction;
+            if (currentSectionIndex < 0) currentSectionIndex = 0;
+            if (currentSectionIndex >= visibleSections.length) currentSectionIndex = visibleSections.length - 1;
+
+            const targetSection = visibleSections[currentSectionIndex];
+            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            updatePagination();
+        }
+
+        function updatePagination() {
+            const visibleSections = document.querySelectorAll('.guide-section:not(.hidden-by-search)');
+            const total = visibleSections.length;
+            const current = total > 0 ? currentSectionIndex + 1 : 0;
+
+            document.getElementById('pageCounter').textContent = `الشاشة ${current} من ${total}`;
+            document.getElementById('prevBtn').disabled = currentSectionIndex === 0;
+            document.getElementById('nextBtn').disabled = currentSectionIndex >= total - 1;
+        }
+
+        // Keyboard Navigation (Left / Right arrows)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                navigateSection(1); // Next screen
+            } else if (e.key === 'ArrowRight') {
+                navigateSection(-1); // Previous screen
+            } else if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+
+        // Dark Mode Toggle
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+            document.getElementById('themeText').textContent = isDark ? 'وضع نهار' : 'وضع ليلي';
+        }
+
+        // Initialize on Load
+        window.onload = () => {
+            renderGuideSections();
+        };
+    </script>
+</body>
+</html>
